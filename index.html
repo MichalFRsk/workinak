@@ -3827,6 +3827,30 @@ enterApp=function(){_enter3();const box=document.querySelector(".topbar > div:la
   if(box&&!document.getElementById("tt-sound"))box.insertAdjacentHTML("afterbegin",`<button id="tt-sound" class="btn btn-sm" onclick="toggleSound()">${soundOn()?"🔔 Zvuk zap.":"🔕 Zvuk vyp."}</button>`);
   checkNewArticle();if(!_artTimer)_artTimer=setInterval(checkNewArticle,120000);};
 
+
+/* ---- OPRAVA osobného kalendára (Firebase zahadzuje prázdne polia) ---- */
+function pcData(){
+  if(!db.personalItems||typeof db.personalItems!=="object")db.personalItems={};
+  const k=currentUser.username;let d=db.personalItems[k];
+  if(!d||typeof d!=="object")d=db.personalItems[k]={};
+  if(!Array.isArray(d.events))d.events=Array.isArray(d.events)?d.events:(d.events&&typeof d.events==="object"?Object.values(d.events):[]);
+  if(typeof d.notes!=="string")d.notes="";
+  return d;
+}
+const _rpc=renderPersonalCal;
+renderPersonalCal=function(el){pcData();_rpc(el);};
+addPersonalEvent=async function(e){
+  e.preventDefault();
+  const d=pcData();
+  d.events.unshift({date:document.getElementById("pe-date").value,time:document.getElementById("pe-time").value,title:document.getElementById("pe-title").value.trim()});
+  await saveToFirebase("Pridaná udalosť do osobného kalendára");
+  renderPage();showToast("Udalosť pridaná.");
+};
+removePersonalEvent=async function(idx){pcData().events.splice(idx,1);await saveToFirebase("Odstránená udalosť z osobného kalendára");renderPage();};
+savePersonalNotes=async function(){pcData().notes=document.getElementById("personal-notes-area").value;await saveToFirebase("Uložené osobné poznámky");showToast("Poznámky uložené.");};
+const _epe=editPersonalEvent;
+editPersonalEvent=function(idx){pcData();return _epe(idx);};
+
 /* INICIALIZÁCIA */
 (async function init() {
   renderTatrySlide(0);
