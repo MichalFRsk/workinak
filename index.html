@@ -3571,14 +3571,13 @@ function renderWorkflow(el) {
   const prioB = p => p === "Urgentné" || p === "Vysoká" ? "b-red" : "b-gray";
   el.innerHTML = `
   <div class="card"><div class="card-header"><span class="card-title">Workflow úloh & produkcie</span>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">${tr ? `<a class="btn btn-sm btn-primary" href="${escapeAttr(tr)}" target="_blank" rel="noopener">Otvoriť Trello (témy)</a>` : ""}${isRole("admin") ? `<button class="btn btn-sm" onclick="setTrelloUrl()">Nastaviť Trello odkaz</button>` : ""}${isRole("admin") && (db.workflowItems || []).length ? `<button class="btn btn-sm" onclick="showWfArchive()">Archív starých tém (${db.workflowItems.length})</button>` : ""}</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">${tr ? `<a class="btn btn-sm btn-primary" href="${escapeAttr(tr)}" target="_blank" rel="noopener">Otvoriť Trello (témy)</a>` : ""}${isRole("admin") && (db.workflowItems || []).length ? `<button class="btn btn-sm" onclick="showWfArchive()">Archív starých tém (${db.workflowItems.length})</button>` : ""}</div></div>
     <p style="color:var(--text-muted);margin-bottom:14px">Námety a témy článkov sa riešia v <b>Trelle</b>. Tu sú interné úlohy tímu: grafika, foto, reels, kontrola textov, PR a pod. Redaktori WordPressu sem nechodia.</p>
     <form class="inline-form" onsubmit="addWfTask(event)">
       <div class="form-group" style="grid-column:span 2"><label>Úloha</label><input id="wt-title" required placeholder="Napr. Titulka k článku o Tatrách" /></div>
       <div class="form-group"><label>Komu</label><select id="wt-who">${(canAssign ? users : users.filter(u => u.username === meU())).map(u => `<option value="${escapeAttr(u.username)}" ${u.username === meU() ? "selected" : ""}>${escapeHtml(u.displayName || u.username)} (${escapeHtml(ROLES[u.role]?.label || u.role)})</option>`).join("")}</select></div>
       <div class="form-group"><label>Termín</label><input type="date" id="wt-dl" /></div>
       <div class="form-group"><label>Priorita</label><select id="wt-pr"><option>Stredná</option><option>Vysoká</option><option>Urgentné</option><option>Nízka</option></select></div>
-      <div class="form-group"><label>Trello odkaz</label><input id="wt-tr" placeholder="https://trello.com/c/..." /></div>
       <div class="form-group"><label>Odkaz na článok (WP)</label><input id="wt-wp" placeholder="https://dnesinak.sk/..." /></div>
       <button class="btn btn-primary">+ Pridať úlohu</button>
     </form></div>
@@ -3586,7 +3585,7 @@ function renderWorkflow(el) {
     ${tasks.filter(t => t.stage === st).map(t => { const late = t.deadline && t.deadline < todayS() && st !== "Hotové"; return `<div class="kcard ${late ? "late" : ""}"><div class="t">${escapeHtml(t.title)}</div>
       <div class="kmeta"><span class="badge b-blue">${escapeHtml(t.assigneeName || t.assignee || "")}</span><span class="badge ${prioB(t.priority)}">${escapeHtml(t.priority || "")}</span>${t.deadline ? `<span class="badge ${late ? "b-red" : "b-gray"}">${escapeHtml(t.deadline)}</span>` : ""}</div>
       ${t.note ? `<div class="prow">${escapeHtml(t.note)}</div>` : ""}
-      <div class="kmeta">${safeUrl(t.trello) ? `<a href="${escapeAttr(t.trello)}" target="_blank" rel="noopener">Trello ↗</a>` : ""}${safeUrl(t.wp) ? `<a href="${escapeAttr(t.wp)}" target="_blank" rel="noopener">Článok ↗</a>` : ""}</div>
+      <div class="kmeta">${safeUrl(t.wp) ? `<a href="${escapeAttr(t.wp)}" target="_blank" rel="noopener">Článok ↗</a>` : ""}</div>
       <div class="pact">${si > 0 ? `<button class="btn btn-sm" onclick="moveWfTask('${t.id}',-1)">◀</button>` : ""}${si < 3 ? `<button class="btn btn-sm btn-primary" onclick="moveWfTask('${t.id}',1)">▶</button>` : ""}<button class="btn btn-sm" onclick="editWfTask('${t.id}')">Upraviť</button><button class="btn btn-sm btn-danger" onclick="delWfTask('${t.id}')">✕</button></div></div>`; }).join("") || `<div class="prow">Prázdne</div>`}</div>`).join("")}</div>
 `;
 }
@@ -3594,13 +3593,13 @@ function setTrelloUrl() { openModal("Trello odkaz", [{ k: "u", label: "URL Trell
 async function addWfTask(e) {
   e.preventDefault();
   const w = document.getElementById("wt-who").value, u = db.users[w] || currentUser;
-  db.workflowTasks.unshift({ id: "wt_" + Date.now(), title: document.getElementById("wt-title").value.trim(), assignee: w, assigneeName: u.displayName || u.username, stage: WF_STAGES[0], priority: document.getElementById("wt-pr").value, deadline: document.getElementById("wt-dl").value, trello: document.getElementById("wt-tr").value.trim(), wp: document.getElementById("wt-wp").value.trim(), createdBy: meU() });
+  db.workflowTasks.unshift({ id: "wt_" + Date.now(), title: document.getElementById("wt-title").value.trim(), assignee: w, assigneeName: u.displayName || u.username, stage: WF_STAGES[0], priority: document.getElementById("wt-pr").value, deadline: document.getElementById("wt-dl").value, wp: document.getElementById("wt-wp").value.trim(), createdBy: meU() });
   await saveToFirebase("Nová úloha: " + db.workflowTasks[0].title); renderPage();
 }
 async function moveWfTask(id, d) { const t = db.workflowTasks.find(x => x.id === id); if (!t) return; t.stage = WF_STAGES[Math.max(0, Math.min(3, WF_STAGES.indexOf(t.stage) + d))]; await saveToFirebase(`Úloha „${t.title}“ → ${t.stage}`); renderPage(); }
 function editWfTask(id) {
   const t = db.workflowTasks.find(x => x.id === id); if (!t) return;
-  openModal("Upraviť úlohu", [{ k: "title", label: "Úloha", value: t.title, required: 1 }, { k: "deadline", label: "Termín", type: "date", value: t.deadline }, { k: "priority", label: "Priorita", type: "select", options: ["Nízka", "Stredná", "Vysoká", "Urgentné"], value: t.priority }, { k: "stage", label: "Stav", type: "select", options: WF_STAGES, value: t.stage }, { k: "trello", label: "Trello odkaz", value: t.trello }, { k: "wp", label: "Odkaz na článok", value: t.wp }, { k: "note", label: "Poznámka", type: "textarea", value: t.note }], async o => { Object.assign(t, o); await saveToFirebase("Upravená úloha: " + t.title); renderPage(); });
+  openModal("Upraviť úlohu", [{ k: "title", label: "Úloha", value: t.title, required: 1 }, { k: "deadline", label: "Termín", type: "date", value: t.deadline }, { k: "priority", label: "Priorita", type: "select", options: ["Nízka", "Stredná", "Vysoká", "Urgentné"], value: t.priority }, { k: "stage", label: "Stav", type: "select", options: WF_STAGES, value: t.stage }, { k: "wp", label: "Odkaz na článok", value: t.wp }, { k: "note", label: "Poznámka", type: "textarea", value: t.note }], async o => { Object.assign(t, o); await saveToFirebase("Upravená úloha: " + t.title); renderPage(); });
 }
 async function delWfTask(id) { if (!confirm("Zmazať úlohu?")) return; db.workflowTasks = db.workflowTasks.filter(x => x.id !== id); await saveToFirebase("Zmazaná úloha"); renderPage(); }
 
@@ -3850,6 +3849,16 @@ removePersonalEvent=async function(idx){pcData().events.splice(idx,1);await save
 savePersonalNotes=async function(){pcData().notes=document.getElementById("personal-notes-area").value;await saveToFirebase("Uložené osobné poznámky");showToast("Poznámky uložené.");};
 const _epe=editPersonalEvent;
 editPersonalEvent=function(idx){pcData();return _epe(idx);};
+
+
+/* ---- Trello odkaz v Centre nastavení ---- */
+const _rp3=renderPage;
+renderPage=function(){_rp3();
+  if(currentPage==="admin_center"&&isRole("admin")){
+    const m=document.getElementById("main-content");
+    m.insertAdjacentHTML("beforeend",`<div class="card"><div class="card-header"><span class="card-title">Trello</span></div><form class="inline-form" onsubmit="saveTrelloUrl(event)"><div class="form-group" style="grid-column:span 3"><label>Odkaz na Trello board (zobrazí sa ako tlačidlo „Otvoriť Trello“ vo workflowe)</label><input id="trello-url" placeholder="https://trello.com/b/..." value="${escapeAttr(db.settings.trelloUrl||"")}" /></div><button class="btn btn-primary">Uložiť odkaz</button></form></div>`);
+  }};
+async function saveTrelloUrl(e){e.preventDefault();db.settings.trelloUrl=document.getElementById("trello-url").value.trim();await saveToFirebase("Nastavený Trello odkaz");showToast("Trello odkaz uložený.");}
 
 /* INICIALIZÁCIA */
 (async function init() {
