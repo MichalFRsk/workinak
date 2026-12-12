@@ -523,6 +523,114 @@
   </style>
   <link rel="icon" type="image/png" href="https://i.postimg.cc/BbHQvn9g/Neonova-ikona-horskeho-symbolu.png" />
   <link rel="apple-touch-icon" href="https://i.postimg.cc/BbHQvn9g/Neonova-ikona-horskeho-symbolu.png" />
+<style>
+/* ===== V2 VIZUÁL ===== */
+:root{--bg-base:#17171f;--bg-surface:#1f1f2a;--bg-elevated:#292937;--bg-hover:#34344a;--border:#3a3a50;--border-strong:#50506b;--text-main:#fafafc;--text-muted:#cfcfdb;--text-dim:#a5a5b8;--accent:#b074fb;--accent-hover:#9d5cf0;--radius:10px;--scale:1;--font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+html[data-theme=light]{--bg-base:#f1f2f7;--bg-surface:#ffffff;--bg-elevated:#f6f7fb;--bg-hover:#e9eaf3;--border:#dcdee9;--border-strong:#c2c5d6;--text-main:#1b1c28;--text-muted:#44475c;--text-dim:#6b6f86;--accent:#7c3aed;--accent-hover:#6d28d9;--accent-soft:rgba(124,58,237,.1)}
+html[data-theme=light] .stat-val{color:#1b1c28}
+html[data-theme=light] .b-purple{color:#6d28d9}html[data-theme=light] .b-green{color:#15803d}html[data-theme=light] .b-yellow{color:#a16207}html[data-theme=light] .b-red{color:#b91c1c}html[data-theme=light] .b-blue{color:#1d4ed8}
+body{font-size:calc(15.5px*var(--scale));line-height:1.55}
+#login-screen{background:var(--bg-base)}
+.sidebar{width:285px}
+.nav-item{font-size:calc(15px*var(--scale));padding:11px 14px;border-radius:9px;margin-bottom:2px}
+.nav-section-title{font-size:calc(12px*var(--scale))}
+.topbar{padding:14px 26px}.topbar-title{font-size:calc(19px*var(--scale))}
+.content{padding:28px 30px}
+input,select,textarea{font-size:calc(15px*var(--scale));padding:10px 13px;background:var(--bg-surface)}
+label{font-size:calc(13px*var(--scale))}
+.btn{font-size:calc(14.5px*var(--scale));padding:10px 16px;border-radius:9px}
+.btn-sm{font-size:calc(13.5px*var(--scale));padding:7px 12px}
+.card{padding:22px;border-radius:14px;margin-bottom:22px;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.card-title{font-size:calc(17px*var(--scale))}
+.stat-card{padding:20px;border-radius:14px}
+.stat-label{font-size:calc(13.5px*var(--scale))}.stat-val{font-size:calc(32px*var(--scale))}.stat-sub{font-size:calc(13px*var(--scale))}
+table{font-size:calc(14.5px*var(--scale))}
+th,td{padding:13px 14px}th{font-size:calc(12.5px*var(--scale))}
+.badge{font-size:calc(12.5px*var(--scale))!important;padding:3px 10px!important;border-radius:20px!important}
+[style*="font-size:11px"],[style*="font-size:11.5px"],[style*="font-size:12px"],[style*="font-size:12.5px"]{font-size:calc(13.5px*var(--scale))!important}
+.feed-grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.feed-title{font-size:calc(16.5px*var(--scale))}.feed-excerpt{font-size:calc(14px*var(--scale))}
+.feed-card{border-radius:14px;overflow:hidden;transition:transform .15s}.feed-card:hover{transform:translateY(-3px)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{padding:10px 18px;border-radius:30px;border:1px solid var(--border-strong);background:var(--bg-surface);cursor:pointer;font-weight:600;color:var(--text-muted)}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:16px;overflow-x:auto;align-items:start}
+.kcol{background:var(--bg-surface);border:1px solid var(--border);border-radius:14px;padding:14px;min-height:140px}
+.kcol h4{display:flex;justify-content:space-between;margin-bottom:12px;font-size:calc(15px*var(--scale))}
+.kcard{background:var(--bg-elevated);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:11px;padding:13px;margin-bottom:12px}
+.kcard.late{border-left-color:var(--danger)}.kcard .t{font-weight:700;margin-bottom:6px}
+.kmeta{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.pcard{background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.pcard .top{display:flex;gap:14px;align-items:center}
+.pav{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#3b82f6);color:#fff;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center;flex:none}
+.pname{font-weight:700;font-size:calc(17px*var(--scale))}
+.prow{font-size:calc(14px*var(--scale));color:var(--text-muted);word-break:break-word}
+.prow b{color:var(--text-dim);font-weight:600;margin-right:4px}
+.stars{color:#facc15;letter-spacing:2px}
+.pact{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--bg-surface);border:1px solid var(--border-strong);border-radius:16px;padding:24px;width:520px;max-width:100%;max-height:92vh;overflow:auto}
+.modal h3{margin-bottom:16px;font-size:20px}.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:10px}
+.repcell{padding:7px 9px;min-width:110px}
+.reason{font-size:13px;color:#fca5a5;margin-top:5px}
+details.card summary{cursor:pointer;font-weight:600}
+
+/* ===== V3 – KOMPLETNÝ REDIZAJN ===== */
+:root{--bg-base:#161826;--bg-surface:#20233a;--bg-elevated:#2a2e4a;--bg-hover:#343958;--border:#33385a;--border-strong:#454b75;--text-main:#f5f6ff;--text-muted:#d0d3ee;--text-dim:#a2a7cc;--shadow:0 6px 24px rgba(0,0,0,.28)}
+html[data-theme=light]{--bg-base:#eceef8;--bg-surface:#ffffff;--bg-elevated:#f4f5fc;--bg-hover:#e8eafa;--border:#e3e5f3;--border-strong:#cfd2e8;--text-main:#1e2038;--text-muted:#474b6e;--text-dim:#7a7ea3;--shadow:0 6px 24px rgba(60,60,120,.10)}
+html[data-theme=light] .btn-danger{color:#b91c1c;background:#fee2e2;border-color:#fecaca}
+html[data-theme=light] [style*="#fca5a5"],html[data-theme=light] .reason{color:#dc2626!important}
+html[data-theme=light] .b-purple{background:#ede9fe}html[data-theme=light] .b-green{background:#dcfce7}html[data-theme=light] .b-yellow{background:#fef9c3}html[data-theme=light] .b-red{background:#fee2e2}html[data-theme=light] .b-blue{background:#dbeafe}
+html[data-theme=light] a{color:#6d28d9}
+body{background:var(--bg-base)}
+/* sidebar – vždy tmavý, farebný */
+.sidebar{width:290px!important;background:linear-gradient(185deg,#2e1c5c 0%,#1a1740 55%,#12122b 100%)!important;border-right:none!important;--text-main:#f6f5ff;--text-muted:#d4d0f0;--text-dim:#a49fd0;--bg-hover:rgba(255,255,255,.09);--border:rgba(255,255,255,.12);--bg-base:rgba(0,0,0,.28);--bg-surface:transparent;box-shadow:6px 0 30px rgba(20,10,60,.25)}
+.main-area{margin-left:290px!important}
+.content{max-width:none!important;padding:30px 36px!important}
+.sidebar-header{padding:22px 22px!important;border-bottom:1px solid rgba(255,255,255,.1)!important}
+.nav-item{display:flex;gap:12px;justify-content:flex-start!important;padding:12px 16px!important;border-radius:12px!important;border-left:none!important;color:var(--text-muted)!important;font-weight:500}
+.nav-item .ni{width:24px;text-align:center;font-size:18px}
+.nav-item span:nth-child(2){flex:1}
+.nav-item:hover{background:rgba(255,255,255,.09)!important;color:#fff!important}
+.nav-item.active{background:linear-gradient(90deg,#8b5cf6,#6366f1)!important;color:#fff!important;box-shadow:0 6px 16px rgba(99,102,241,.45);font-weight:700}
+.nav-section-title{color:#9b95d6!important;padding:18px 16px 6px!important;letter-spacing:1.2px}
+.sidebar-footer{background:rgba(0,0,0,.25)!important;border-top:1px solid rgba(255,255,255,.1)!important}
+.avatar{border-radius:12px!important;width:42px!important;height:42px!important;background:linear-gradient(135deg,#8b5cf6,#3b82f6)!important;color:#fff!important;border:none!important}
+/* topbar */
+.topbar{height:auto!important;min-height:68px;background:color-mix(in srgb,var(--bg-surface) 88%,transparent)!important;backdrop-filter:blur(12px);border-bottom:1px solid var(--border)!important;padding:12px 36px!important;gap:14px;flex-wrap:wrap}
+.topbar-title{font-size:calc(24px*var(--scale))!important;font-weight:800;letter-spacing:-.4px}
+.db-status{border-radius:20px!important;background:var(--bg-elevated)!important}
+/* karty */
+.card{background:var(--bg-surface)!important;border:1px solid var(--border)!important;border-radius:20px!important;padding:26px!important;box-shadow:var(--shadow)!important}
+.card-header{margin-bottom:18px!important;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.card-title{font-size:calc(19px*var(--scale))!important;font-weight:800}
+.grid-4,.grid-3,.grid-2{gap:22px!important;margin-bottom:24px!important}
+.stat-card{position:relative;overflow:hidden;background:var(--bg-surface)!important;border:1px solid var(--border)!important;border-radius:20px!important;padding:24px!important;box-shadow:var(--shadow);--c:#8b5cf6}
+.stat-card::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--c)}
+.grid-4>.stat-card:nth-child(2),.grid-3>.stat-card:nth-child(2){--c:#10b981}.grid-4>.stat-card:nth-child(3),.grid-3>.stat-card:nth-child(3){--c:#f59e0b}.grid-4>.stat-card:nth-child(4){--c:#3b82f6}
+.stat-val{color:var(--c)!important;font-size:calc(40px*var(--scale))!important;font-weight:800;line-height:1.15;margin:6px 0}
+.stat-label{font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:calc(12.5px*var(--scale))!important;color:var(--text-dim)!important}
+/* tabuľky */
+.table-wrap{border:1px solid var(--border);border-radius:14px;overflow:auto}
+table{border-collapse:separate;border-spacing:0}
+th{background:var(--bg-elevated)!important;color:var(--text-dim)!important}
+td{border-bottom:1px solid var(--border)}tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg-elevated) 45%,transparent)}
+tbody tr:hover td{background:var(--bg-hover)!important}
+/* formuláre & tlačidlá */
+input,select,textarea{background:var(--bg-elevated)!important;border:1.5px solid var(--border-strong)!important;border-radius:12px!important;color:var(--text-main)!important}
+input:focus,select:focus,textarea:focus{border-color:#8b5cf6!important;box-shadow:0 0 0 4px rgba(139,92,246,.18)}
+.btn{border-radius:12px!important;font-weight:600;background:var(--bg-elevated);transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,#8b5cf6,#6366f1)!important;border:none!important;color:#fff!important;box-shadow:0 6px 16px rgba(99,102,241,.35)}
+.inline-form{background:var(--bg-elevated);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:20px}
+.kcol,.pcard,.feed-card,.modal{border-radius:20px!important;box-shadow:var(--shadow)}
+.kcol{background:var(--bg-elevated)!important}.kcard{background:var(--bg-surface)!important}
+.tab{padding:11px 22px;font-size:calc(15px*var(--scale))}
+@media(max-width:900px){.sidebar{position:static!important;width:100%!important}.main-area{margin-left:0!important}.content{padding:18px!important}}
+.st-sel{width:auto!important;padding:7px 12px!important;font-weight:600}.kanban{margin-bottom:28px}
+</style>
 </head>
 <body>
 
@@ -811,7 +919,7 @@ async function saveToFirebase(logAction = null) {
       user: currentUser.username,
       action: logAction
     });
-    if (db.auditLog.length > 120) db.auditLog.length = 120;
+    if (db.auditLog.length > 600) db.auditLog.length = 600;
   }
   localStorage.setItem("workinak_cache", JSON.stringify(db));
   try {
@@ -2054,7 +2162,7 @@ async function addPrInterview(e) {
 }
 
 /* ---------- HR MANAŽÉR (PRIHLÁŠKY, KAMPANE, POHOVORY, TVORBA ÚČTOV) ---------- */
-function renderHrHub(el) {
+function renderHrHubOld(el) {
   el.innerHTML = `
     <div class="card">
       <div class="card-header">
@@ -2553,7 +2661,8 @@ function renderAdminCenter(el) {
     { key: "reels_hub", label: "Reels tvorba" },
     { key: "personal_cal", label: "Osobný kalendár" },
     { key: "team_chat", label: "Tím & Chat" },
-    { key: "news_feed", label: "Feed článkov" }
+    { key: "news_feed", label: "Feed článkov" },
+    { key: "reports", label: "Výkazy & Tabuľky" }
   ];
 
   el.innerHTML = `
@@ -3328,6 +3437,395 @@ function paintNewsFeed() {
   }).join("") || `<div style="grid-column:1/-1;color:var(--text-dim);">Nič sa nenašlo.</div>`;
 }
 
+
+/* ============================================================================
+   V2 — NOVÉ FUNKCIE (prepisujú staré funkcie s rovnakým názvom; dáta ostávajú)
+============================================================================ */
+Object.assign(DEFAULT_DB, { workflowTasks: [], reports: [] });
+const WF_STAGES = ["Zadané", "Rozpracované", "Na kontrole", "Hotové"];
+const REEL_ST = ["Čaká na schválenie", "Schválené", "Zamietnuté"];
+const HR_STAGES = ["Nová prihláška", "Pohovor", "Prijatý", "Zamietnutý"];
+const isRole = (...r) => !!currentUser && r.includes(currentUser.role);
+const meU = () => currentUser.username;
+const meN = () => currentUser.displayName || currentUser.username;
+const todayS = () => new Date().toISOString().slice(0, 10);
+const num = v => Number(String(v).replace(",", ".").replace(/\s/g, ""));
+function ensureV2() {
+  ["workflowTasks", "reports", "auditLog", "reelsStats", "hrApplicants"].forEach(k => { if (!Array.isArray(db[k])) db[k] = []; });
+  if (!db.settings) db.settings = {};
+}
+async function migrateV2() {
+  const s = db.settings;
+  if (s.permsV4 || !s.rolePermissions) return;
+  Object.keys(s.rolePermissions).forEach(role => {
+    if (role === "admin" || !Array.isArray(s.rolePermissions[role])) return;
+    ["workflow", "reports"].forEach(m => { if (!s.rolePermissions[role].includes(m)) s.rolePermissions[role].push(m); });
+  });
+  s.permsV4 = true;
+  await saveToFirebase(null);
+}
+const _enterApp = enterApp;
+enterApp = function () { ensureV2(); migrateV2(); _enterApp(); injectTopTools(); };
+const _renderPage = renderPage;
+renderPage = function () {
+  ensureV2();
+  const main = document.getElementById("main-content");
+  if (currentPage === "reports") return renderReports(main);
+  if (currentPage === "audit_log") return renderAuditLog(main);
+  _renderPage();
+};
+MENU_ITEMS.find(m => m.key === "workflow").label = "Workflow úloh & Produkcia";
+MENU_ITEMS.splice(MENU_ITEMS.findIndex(m => m.key === "editor_stats") + 1, 0, { key: "reports", label: "Výkazy & Tabuľky", section: "Redakcia" });
+MENU_ITEMS.push({ key: "audit_log", label: "Systémové logy", section: "Administrácia" });
+
+/* ---- téma, veľkosť písma, modal ---- */
+function applyTheme() { document.documentElement.dataset.theme = localStorage.getItem("workinak_theme") || "light"; document.documentElement.style.setProperty("--scale", localStorage.getItem("workinak_scale") || "1"); }
+function toggleTheme() { localStorage.setItem("workinak_theme", (localStorage.getItem("workinak_theme") || "light") === "light" ? "dark" : "light"); applyTheme(); }
+function cycleScale() { const o = ["1", "1.12", "1.25"]; const c = localStorage.getItem("workinak_scale") || "1"; localStorage.setItem("workinak_scale", o[(o.indexOf(c) + 1) % 3]); applyTheme(); }
+function injectTopTools() {
+  const box = document.querySelector(".topbar > div:last-child");
+  if (box && !document.getElementById("tt-theme")) box.insertAdjacentHTML("afterbegin", `<button id="tt-theme" class="btn btn-sm" onclick="toggleTheme()">◐ Svetlý / Tmavý</button><button class="btn btn-sm" onclick="cycleScale()">A+ Veľkosť</button>`);
+}
+applyTheme();
+function openModal(title, fields, onSave) {
+  closeModal();
+  const d = document.createElement("div"); d.id = "modal"; d.className = "modal-bg";
+  const inp = f => {
+    const v = f.value ?? "";
+    if (f.type === "select") return `<select name="${f.k}">${f.options.map(o => { const a = Array.isArray(o) ? o[0] : o, l = Array.isArray(o) ? o[1] : o; return `<option value="${escapeAttr(a)}" ${String(v) === String(a) ? "selected" : ""}>${escapeHtml(l)}</option>`; }).join("")}</select>`;
+    if (f.type === "textarea") return `<textarea name="${f.k}">${escapeHtml(v)}</textarea>`;
+    return `<input name="${f.k}" type="${f.type || "text"}" value="${escapeAttr(v)}" ${f.required ? "required" : ""} ${f.type === "number" ? 'step="any"' : ""}/>`;
+  };
+  d.innerHTML = `<div class="modal"><h3>${escapeHtml(title)}</h3><form>${fields.map(f => `<div class="form-group"><label>${escapeHtml(f.label)}</label>${inp(f)}</div>`).join("")}<div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">Zrušiť</button><button class="btn btn-primary">Uložiť</button></div></form></div>`;
+  document.body.appendChild(d);
+  d.addEventListener("mousedown", e => { if (e.target === d) closeModal(); });
+  d.querySelector("form").addEventListener("submit", async e => { e.preventDefault(); const o = {}; new FormData(e.target).forEach((v, k) => o[k] = v); await onSave(o); closeModal(); });
+  const f1 = d.querySelector("input,select,textarea"); if (f1) f1.focus();
+}
+function closeModal() { const m = document.getElementById("modal"); if (m) m.remove(); }
+const initials = n => String(n || "?").split(/\s+/).map(x => x[0]).slice(0, 2).join("").toUpperCase();
+
+/* ---- globálne hľadanie len v povolených moduloch ---- */
+function handleGlobalSearch(q) {
+  if (!q.trim()) { renderPage(); return; }
+  const t = q.toLowerCase(), rows = [];
+  const m = (a, o) => (a || []).filter(i => JSON.stringify(i).toLowerCase().includes(t)).forEach(o);
+  if (hasModuleAccess("workflow")) m(myTasks(), w => rows.push(["Úloha", w.title, `${w.assigneeName || ""} • ${w.stage}`, "b-purple"]));
+  if (hasModuleAccess("pr_hub")) m(db.prDeals, p => rows.push(["PR", p.partner, `${p.type} • ${p.status}`, "b-yellow"]));
+  if (hasModuleAccess("hr_hub")) m(db.hrApplicants, h => rows.push(["HR", h.fullName, `${h.desiredRole} • ${h.stage}`, "b-blue"]));
+  if (hasModuleAccess("reels_hub")) m(db.reelsStats, r => rows.push(["Reel", r.title, reelStatus(r), "b-green"]));
+  document.getElementById("main-content").innerHTML = `<div class="card"><div class="card-header"><span class="card-title">Výsledky pre „${escapeHtml(q)}“ (${rows.length})</span><button class="btn btn-sm" onclick="document.getElementById('global-search').value='';renderPage();">Zrušiť</button></div><table><thead><tr><th>Oblasť</th><th>Názov</th><th>Detail</th></tr></thead><tbody>${rows.map(r => `<tr><td><span class="badge ${r[3]}">${r[0]}</span></td><td>${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}</td></tr>`).join("") || `<tr><td colspan="3">Nič sa nenašlo.</td></tr>`}</tbody></table></div>`;
+}
+
+/* ---- NÁSTENKA podľa roly (peniaze len admin + PR) ---- */
+function myTasks() {
+  const all = db.workflowTasks || [];
+  return isRole("admin", "manager") ? all : all.filter(t => t.assignee === meU() || t.createdBy === meU());
+}
+const dstat = (l, v, s) => `<div class="stat-card"><div class="stat-label">${l}</div><div class="stat-val">${v}</div><div class="stat-sub">${s || ""}</div></div>`;
+const dpanel = (title, head, rows, empty, btn) => `<div class="card"><div class="card-header"><span class="card-title">${title}</span>${btn || ""}</div><div class="table-wrap"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("") || `<tr><td colspan="${head.length}" style="color:var(--text-dim)">${empty}</td></tr>`}</tbody></table></div></div>`;
+function renderDashboard(el) {
+  const r = currentUser.role, tasks = myTasks(), open = tasks.filter(t => t.stage !== "Hotové");
+  const late = open.filter(t => t.deadline && t.deadline < todayS());
+  const stats = [dstat("Moje otvorené úlohy", open.length, `Po termíne: ${late.length}`)], panels = [];
+  const sum = (a, f) => (a || []).reduce((s, x) => s + Number(f(x) || 0), 0);
+  const myReels = (db.reelsStats || []).filter(x => r === "reels" ? x.creator === meN() : true);
+  if (r === "admin") {
+    stats.push(dstat("Čistý PR výnos", sum(db.prDeals, d => d.netAmount).toFixed(2) + " €", "Vidí iba admin a PR"));
+    stats.push(dstat("Uchádzači v procese", (db.hrApplicants || []).filter(a => ["Nová prihláška", "Pohovor"].includes(a.stage)).length, "HR"));
+    stats.push(dstat("Reels na schválenie", myReels.filter(x => reelStatus(x) === REEL_ST[0]).length, `Dosah spolu: ${sum(db.reelsStats, x => x.views).toLocaleString("sk-SK")}`));
+    panels.push(dpanel("Posledná aktivita v systéme", ["Čas", "Používateľ", "Akcia"], (db.auditLog || []).slice(0, 8).map(l => `<tr><td>${escapeHtml(l.time)}</td><td><span class="badge b-gray">${escapeHtml(l.user)}</span></td><td>${escapeHtml(l.action)}</td></tr>`), "Bez záznamov.", `<button class="btn btn-sm" onclick="navigate('audit_log')">Všetky logy</button>`));
+  }
+  if (r === "pr") {
+    stats.push(dstat("Čistý PR výnos", sum(db.prDeals, d => d.netAmount).toFixed(2) + " €", "Po odpočte dane"));
+    stats.push(dstat("Spolupráce", (db.prDeals || []).length, `Stretnutia: ${(db.prMeetings || []).length}`));
+    panels.push(dpanel("Posledné PR spolupráce", ["Partner", "Typ", "Stav", "Čisté"], (db.prDeals || []).slice(0, 8).map(d => `<tr><td><strong>${escapeHtml(d.partner)}</strong></td><td>${escapeHtml(d.type)}</td><td><span class="badge ${statusBadge(d.status)}">${escapeHtml(d.status)}</span></td><td>${Number(d.netAmount || 0).toFixed(2)} €</td></tr>`), "Zatiaľ nič.", `<button class="btn btn-sm" onclick="navigate('pr_hub')">Otvoriť PR</button>`));
+  }
+  if (r === "hr") {
+    stats.push(dstat("Uchádzači v procese", (db.hrApplicants || []).filter(a => ["Nová prihláška", "Pohovor"].includes(a.stage)).length, "Nové + pohovory"));
+    stats.push(dstat("Ľudia v tíme", Object.values(db.users || {}).filter(u => u.active !== false).length, "Aktívne účty"));
+    panels.push(dpanel("Najnovší uchádzači", ["Meno", "Pozícia", "Stav"], (db.hrApplicants || []).slice(0, 8).map(a => `<tr><td><strong>${escapeHtml(a.fullName)}</strong></td><td>${escapeHtml(ROLES[a.desiredRole]?.label || a.desiredRole)}</td><td><span class="badge b-blue">${escapeHtml(a.stage)}</span></td></tr>`), "Žiadni uchádzači.", `<button class="btn btn-sm" onclick="navigate('hr_hub')">Otvoriť HR</button>`));
+  }
+  if (r === "manager" || r === "editor") {
+    stats.push(dstat("Úpravy editora", sum((db.editorLogs || []).filter(x => r === "manager" || x.editorName === meN()), x => x.count), "Evidované zásahy"));
+    panels.push(dpanel("Posledné výkazy úprav", ["Týždeň", "Autor", "Počet"], (db.editorLogs || []).filter(x => r === "manager" || x.editorName === meN()).slice(0, 8).map(x => `<tr><td>${escapeHtml(x.week)}</td><td>${escapeHtml(x.author)}</td><td>${x.count}</td></tr>`), "Zatiaľ nič."));
+  }
+  if (r === "social") {
+    const p = db.socialPosts || [];
+    stats.push(dstat("Komentáre / zodpovedané", `${sum(p, x => x.answeredComments)} / ${sum(p, x => x.commentsCount)}`, "Spolu"));
+    panels.push(dpanel("Posledné príspevky", ["Dátum", "Príspevok", "Komentáre"], p.slice(0, 8).map(x => `<tr><td>${escapeHtml(x.date)}</td><td>${escapeHtml(x.postDesc)}</td><td>${x.answeredComments}/${x.commentsCount}</td></tr>`), "Zatiaľ nič."));
+  }
+  if (r === "reels") {
+    ["Schválené", "Zamietnuté", "Čaká na schválenie"].forEach(s => stats.push(dstat(s, myReels.filter(x => reelStatus(x) === s).length, "Moje reels")));
+    panels.push(dpanel("Moje reels", ["Názov", "Stav", "Dôvod"], myReels.slice(0, 8).map(x => `<tr><td><strong>${escapeHtml(x.title)}</strong></td><td><span class="badge ${reelBadge(x)}">${reelStatus(x)}</span></td><td>${escapeHtml(x.reason || "")}</td></tr>`), "Zatiaľ nič.", `<button class="btn btn-sm" onclick="navigate('reels_hub')">Otvoriť</button>`));
+  }
+  panels.unshift(dpanel("Moje úlohy", ["Úloha", "Termín", "Stav"], open.slice(0, 8).map(t => `<tr><td><strong>${escapeHtml(t.title)}</strong></td><td style="${t.deadline && t.deadline < todayS() ? "color:#fca5a5" : ""}">${escapeHtml(t.deadline || "—")}</td><td><span class="badge b-purple">${t.stage}</span></td></tr>`), "Žiadne otvorené úlohy 🎉", hasModuleAccess("workflow") ? `<button class="btn btn-sm" onclick="navigate('workflow')">Workflow</button>` : ""));
+  el.innerHTML = `<div class="card" style="border-left:4px solid var(--accent)"><div style="font-size:13px;color:var(--accent);font-weight:700;text-transform:uppercase">Oznam vedenia</div><div style="font-size:17px;margin-top:6px">${escapeHtml(db.settings.announcement || "")}</div><div style="margin-top:10px;color:var(--text-dim)">Ahoj, ${escapeHtml(meN())} • ${escapeHtml(ROLES[r]?.label || r)}</div></div><div class="grid-4">${stats.join("")}</div><div class="grid-2">${panels.join("")}</div>`;
+}
+
+/* ---- WORKFLOW ÚLOH (témy sú v Trelle) ---- */
+function renderWorkflow(el) {
+  const canAssign = isRole("admin", "manager", "editor"), tasks = myTasks();
+  const users = Object.values(db.users || {}).filter(u => u.active !== false);
+  const tr = safeUrl(db.settings.trelloUrl);
+  const prioB = p => p === "Urgentné" || p === "Vysoká" ? "b-red" : "b-gray";
+  el.innerHTML = `
+  <div class="card"><div class="card-header"><span class="card-title">Workflow úloh & produkcie</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">${tr ? `<a class="btn btn-sm btn-primary" href="${escapeAttr(tr)}" target="_blank" rel="noopener">Otvoriť Trello (témy)</a>` : ""}${isRole("admin") ? `<button class="btn btn-sm" onclick="setTrelloUrl()">Nastaviť Trello odkaz</button>` : ""}${isRole("admin") && (db.workflowItems || []).length ? `<button class="btn btn-sm" onclick="showWfArchive()">Archív starých tém (${db.workflowItems.length})</button>` : ""}</div></div>
+    <p style="color:var(--text-muted);margin-bottom:14px">Námety a témy článkov sa riešia v <b>Trelle</b>. Tu sú interné úlohy tímu: grafika, foto, reels, kontrola textov, PR a pod. Redaktori WordPressu sem nechodia.</p>
+    <form class="inline-form" onsubmit="addWfTask(event)">
+      <div class="form-group" style="grid-column:span 2"><label>Úloha</label><input id="wt-title" required placeholder="Napr. Titulka k článku o Tatrách" /></div>
+      <div class="form-group"><label>Komu</label><select id="wt-who">${(canAssign ? users : users.filter(u => u.username === meU())).map(u => `<option value="${escapeAttr(u.username)}" ${u.username === meU() ? "selected" : ""}>${escapeHtml(u.displayName || u.username)} (${escapeHtml(ROLES[u.role]?.label || u.role)})</option>`).join("")}</select></div>
+      <div class="form-group"><label>Termín</label><input type="date" id="wt-dl" /></div>
+      <div class="form-group"><label>Priorita</label><select id="wt-pr"><option>Stredná</option><option>Vysoká</option><option>Urgentné</option><option>Nízka</option></select></div>
+      <div class="form-group"><label>Trello odkaz</label><input id="wt-tr" placeholder="https://trello.com/c/..." /></div>
+      <div class="form-group"><label>Odkaz na článok (WP)</label><input id="wt-wp" placeholder="https://dnesinak.sk/..." /></div>
+      <button class="btn btn-primary">+ Pridať úlohu</button>
+    </form></div>
+  <div class="kanban">${WF_STAGES.map((st, si) => `<div class="kcol"><h4><span>${st}</span><span class="badge b-gray">${tasks.filter(t => t.stage === st).length}</span></h4>
+    ${tasks.filter(t => t.stage === st).map(t => { const late = t.deadline && t.deadline < todayS() && st !== "Hotové"; return `<div class="kcard ${late ? "late" : ""}"><div class="t">${escapeHtml(t.title)}</div>
+      <div class="kmeta"><span class="badge b-blue">${escapeHtml(t.assigneeName || t.assignee || "")}</span><span class="badge ${prioB(t.priority)}">${escapeHtml(t.priority || "")}</span>${t.deadline ? `<span class="badge ${late ? "b-red" : "b-gray"}">${escapeHtml(t.deadline)}</span>` : ""}</div>
+      ${t.note ? `<div class="prow">${escapeHtml(t.note)}</div>` : ""}
+      <div class="kmeta">${safeUrl(t.trello) ? `<a href="${escapeAttr(t.trello)}" target="_blank" rel="noopener">Trello ↗</a>` : ""}${safeUrl(t.wp) ? `<a href="${escapeAttr(t.wp)}" target="_blank" rel="noopener">Článok ↗</a>` : ""}</div>
+      <div class="pact">${si > 0 ? `<button class="btn btn-sm" onclick="moveWfTask('${t.id}',-1)">◀</button>` : ""}${si < 3 ? `<button class="btn btn-sm btn-primary" onclick="moveWfTask('${t.id}',1)">▶</button>` : ""}<button class="btn btn-sm" onclick="editWfTask('${t.id}')">Upraviť</button><button class="btn btn-sm btn-danger" onclick="delWfTask('${t.id}')">✕</button></div></div>`; }).join("") || `<div class="prow">Prázdne</div>`}</div>`).join("")}</div>
+`;
+}
+function setTrelloUrl() { openModal("Trello odkaz", [{ k: "u", label: "URL Trello boardu", value: db.settings.trelloUrl || "" }], async o => { db.settings.trelloUrl = o.u.trim(); await saveToFirebase("Nastavený Trello odkaz"); renderPage(); }); }
+async function addWfTask(e) {
+  e.preventDefault();
+  const w = document.getElementById("wt-who").value, u = db.users[w] || currentUser;
+  db.workflowTasks.unshift({ id: "wt_" + Date.now(), title: document.getElementById("wt-title").value.trim(), assignee: w, assigneeName: u.displayName || u.username, stage: WF_STAGES[0], priority: document.getElementById("wt-pr").value, deadline: document.getElementById("wt-dl").value, trello: document.getElementById("wt-tr").value.trim(), wp: document.getElementById("wt-wp").value.trim(), createdBy: meU() });
+  await saveToFirebase("Nová úloha: " + db.workflowTasks[0].title); renderPage();
+}
+async function moveWfTask(id, d) { const t = db.workflowTasks.find(x => x.id === id); if (!t) return; t.stage = WF_STAGES[Math.max(0, Math.min(3, WF_STAGES.indexOf(t.stage) + d))]; await saveToFirebase(`Úloha „${t.title}“ → ${t.stage}`); renderPage(); }
+function editWfTask(id) {
+  const t = db.workflowTasks.find(x => x.id === id); if (!t) return;
+  openModal("Upraviť úlohu", [{ k: "title", label: "Úloha", value: t.title, required: 1 }, { k: "deadline", label: "Termín", type: "date", value: t.deadline }, { k: "priority", label: "Priorita", type: "select", options: ["Nízka", "Stredná", "Vysoká", "Urgentné"], value: t.priority }, { k: "stage", label: "Stav", type: "select", options: WF_STAGES, value: t.stage }, { k: "trello", label: "Trello odkaz", value: t.trello }, { k: "wp", label: "Odkaz na článok", value: t.wp }, { k: "note", label: "Poznámka", type: "textarea", value: t.note }], async o => { Object.assign(t, o); await saveToFirebase("Upravená úloha: " + t.title); renderPage(); });
+}
+async function delWfTask(id) { if (!confirm("Zmazať úlohu?")) return; db.workflowTasks = db.workflowTasks.filter(x => x.id !== id); await saveToFirebase("Zmazaná úloha"); renderPage(); }
+
+/* ---- FEED: obrázky z WordPressu ---- */
+async function fetchDnesinakFeed(force = false) {
+  const base = "https://dnesinak.sk/wp-json/wp/v2/";
+  const res = await fetch(base + "posts?per_page=60&orderby=date&order=desc&_embed=wp:featuredmedia&_fields=id,link,date,date_gmt,title,excerpt,featured_media,jetpack_featured_media_url,yoast_head_json.og_image,_embedded", { headers: { Accept: "application/json" }, cache: force ? "no-store" : "default" });
+  if (!res.ok) throw new Error("WordPress REST API odpovedalo HTTP " + res.status);
+  const posts = await res.json();
+  const pick = m => { const s = m?.media_details?.sizes; return s?.medium_large?.source_url || s?.large?.source_url || s?.full?.source_url || m?.source_url || ""; };
+  const items = posts.map(p => {
+    const m = p._embedded?.["wp:featuredmedia"]?.[0];
+    const image = pick(m) || p.jetpack_featured_media_url || p.yoast_head_json?.og_image?.[0]?.url || "";
+    const ex = (p.excerpt?.rendered || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    return { id: p.id, mid: p.featured_media, link: p.link || "", title: decodeHtmlEntities((p.title?.rendered || "Bez názvu").replace(/<[^>]*>/g, "")), excerpt: decodeHtmlEntities(ex).slice(0, 220), date: p.date_gmt ? p.date_gmt + "Z" : (p.date || ""), lastmod: p.date || "", images: image ? [image] : [] };
+  });
+  const miss = items.filter(i => !i.images.length && i.mid);
+  if (miss.length) {
+    try {
+      const r2 = await fetch(base + "media?per_page=100&include=" + miss.map(i => i.mid).join(",") + "&_fields=id,source_url,media_details", { headers: { Accept: "application/json" } });
+      if (r2.ok) { const ms = await r2.json(); miss.forEach(i => { const m = ms.find(x => x.id === i.mid); const u = pick(m); if (u) i.images = [u]; }); }
+    } catch (e) { }
+  }
+  return { fetchedAt: new Date().toISOString(), total: items.length, items };
+}
+
+/* ---- REELS so stavmi a dôvodom ---- */
+const reelStatus = r => r.status || REEL_ST[0];
+const reelBadge = r => ({ "Schválené": "b-green", "Zamietnuté": "b-red" }[reelStatus(r)] || "b-yellow");
+function renderReelsHub(el) {
+  const reviewer = isRole("admin", "manager"), own = isRole("reels");
+  const list = (db.reelsStats || []).map((r, idx) => ({ r, idx })).filter(x => !own || x.r.creator === meN());
+  const sum = f => list.reduce((s, x) => s + Number(f(x.r) || 0), 0);
+  el.innerHTML = `<div class="grid-4">${dstat("Reels", list.length, "V zozname")}${dstat("Schválené", list.filter(x => reelStatus(x.r) === "Schválené").length, "")}${dstat("Čakajú", list.filter(x => reelStatus(x.r) === REEL_ST[0]).length, "Na schválenie")}${dstat("Zamietnuté", list.filter(x => reelStatus(x.r) === "Zamietnuté").length, `Dosah spolu: ${sum(r => r.views).toLocaleString("sk-SK")}`)}</div>
+  <div class="card"><div class="card-header"><span class="card-title">Reels – schvaľovanie & dosahy</span></div>
+  <form class="inline-form" onsubmit="addReelStat(event)">
+    <div class="form-group"><label>Dátum</label><input type="date" id="rl-date" required /></div>
+    <div class="form-group" style="grid-column:span 2"><label>Názov / téma</label><input id="rl-title" required /></div>
+    <div class="form-group"><label>Odkaz na video</label><input id="rl-link" placeholder="https://..." /></div>
+    <div class="form-group"><label>Videnia</label><input type="number" id="rl-views" min="0" value="0" /></div>
+    <div class="form-group"><label>Lajky</label><input type="number" id="rl-likes" min="0" value="0" /></div>
+    <div class="form-group"><label>Zdieľania</label><input type="number" id="rl-shares" min="0" value="0" /></div>
+    <button class="btn btn-primary">+ Odoslať na schválenie</button></form>
+  <div class="table-wrap"><table><thead><tr><th>Dátum</th><th>Reel</th><th>Stav</th><th>Videnia</th><th>Lajky</th><th>Zdieľ.</th><th>Tvorca</th><th></th></tr></thead><tbody>
+  ${list.map(({ r, idx }) => `<tr><td>${escapeHtml(r.date)}</td><td><strong>${escapeHtml(r.title)}</strong>${safeUrl(r.link) ? ` <a href="${escapeAttr(r.link)}" target="_blank" rel="noopener">↗</a>` : ""}</td>
+  <td><span class="badge ${reelBadge(r)}">${reelStatus(r)}</span>${reelStatus(r) === "Zamietnuté" && r.reason ? `<div class="reason">Dôvod: ${escapeHtml(r.reason)}</div>` : ""}${r.reviewedBy ? `<div class="prow">${escapeHtml(r.reviewedBy)}</div>` : ""}</td>
+  <td>${Number(r.views || 0).toLocaleString("sk-SK")}</td><td>${Number(r.likes || 0).toLocaleString("sk-SK")}</td><td>${Number(r.shares || 0).toLocaleString("sk-SK")}</td><td>${escapeHtml(r.creator || "")}</td>
+  <td><div class="pact">${reviewer ? `<button class="btn btn-sm" onclick="reviewReel(${idx},true)">✓ Schváliť</button><button class="btn btn-sm btn-danger" onclick="reviewReel(${idx},false)">✗ Zamietnuť</button>` : ""}<button class="btn btn-sm" onclick="editReelStat(${idx})">Upraviť</button><button class="btn btn-sm btn-danger" onclick="deleteItem('reelsStats',${idx},'Zmazaný reel')">Zmazať</button></div></td></tr>`).join("") || `<tr><td colspan="8">Zatiaľ žiadne reels.</td></tr>`}</tbody></table></div></div>`;
+}
+async function addReelStat(e) {
+  e.preventDefault(); const g = id => document.getElementById(id).value;
+  db.reelsStats.unshift({ id: "rl_" + Date.now(), date: g("rl-date"), title: g("rl-title").trim(), link: g("rl-link").trim(), views: Number(g("rl-views")), likes: Number(g("rl-likes")), shares: Number(g("rl-shares")), creator: meN(), status: REEL_ST[0], reason: "" });
+  await saveToFirebase("Nový reel na schválenie: " + g("rl-title")); renderPage(); showToast("Reel odoslaný na schválenie.");
+}
+function reviewReel(idx, ok) {
+  const r = db.reelsStats[idx]; if (!r) return;
+  if (ok) { r.status = "Schválené"; r.reason = ""; r.reviewedBy = meN(); saveToFirebase("Schválený reel: " + r.title).then(renderPage); return; }
+  openModal("Zamietnuť reel", [{ k: "reason", label: "Dôvod zamietnutia (povinný)", type: "textarea", value: r.reason, required: 1 }], async o => { r.status = "Zamietnuté"; r.reason = o.reason.trim(); r.reviewedBy = meN(); await saveToFirebase("Zamietnutý reel: " + r.title); renderPage(); });
+}
+function editReelStat(idx) {
+  const r = db.reelsStats[idx]; if (!r) return; const rev = isRole("admin", "manager");
+  const f = [{ k: "date", label: "Dátum", type: "date", value: r.date }, { k: "title", label: "Názov", value: r.title, required: 1 }, { k: "link", label: "Odkaz", value: r.link }, { k: "views", label: "Videnia", type: "number", value: r.views }, { k: "likes", label: "Lajky", type: "number", value: r.likes }, { k: "shares", label: "Zdieľania", type: "number", value: r.shares }];
+  if (rev) f.push({ k: "status", label: "Stav", type: "select", options: REEL_ST, value: reelStatus(r) }, { k: "reason", label: "Dôvod (pri zamietnutí)", type: "textarea", value: r.reason });
+  openModal("Upraviť reel", f, async o => { ["views", "likes", "shares"].forEach(k => o[k] = Number(o[k] || 0)); Object.assign(r, o); if (!rev) { r.status = REEL_ST[0]; r.reason = ""; } await saveToFirebase("Upravený reel: " + r.title); renderPage(); });
+}
+
+/* ---- HR: karty uchádzačov a tímu ---- */
+let HR_TAB = "cards", HR_Q = "", HR_F = "";
+function setHrTab(t) { HR_TAB = t; renderPage(); }
+function renderHrHub(el) {
+  const tabs = [["cards", "Uchádzači"], ["team", "Náš tím"], ["old", "Pohovory, kampane & tabuľky"]];
+  el.innerHTML = `<div class="tabs">${tabs.map(t => `<div class="tab ${HR_TAB === t[0] ? "active" : ""}" onclick="setHrTab('${t[0]}')">${t[1]}</div>`).join("")}</div><div id="hr-body"></div>`;
+  const b = document.getElementById("hr-body");
+  if (HR_TAB === "old") return renderHrHubOld(b);
+  if (HR_TAB === "team") return hrTeam(b);
+  hrCards(b);
+}
+const stars = n => `<span class="stars">${"★".repeat(n)}${"☆".repeat(5 - n)}</span>`;
+function hrCards(b) {
+  const all = (db.hrApplicants || []).map((a, i) => ({ a, i }));
+  const list = all.filter(x => (!HR_F || x.a.stage === HR_F) && (!HR_Q || JSON.stringify(x.a).toLowerCase().includes(HR_Q.toLowerCase())));
+  b.innerHTML = `<div class="grid-4">${HR_STAGES.map(s => dstat(s, all.filter(x => x.a.stage === s).length, "")).join("")}</div>
+  <div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input style="max-width:280px" placeholder="Hľadať uchádzača…" value="${escapeAttr(HR_Q)}" oninput="HR_Q=this.value;hrCards(document.getElementById('hr-body'))" />
+  <select style="max-width:200px" onchange="HR_F=this.value;hrCards(document.getElementById('hr-body'))"><option value="">Všetky stavy</option>${HR_STAGES.map(s => `<option ${HR_F === s ? "selected" : ""}>${s}</option>`).join("")}</select>
+  <button class="btn btn-primary" onclick="hrApplicantModal(-1)">+ Nový uchádzač</button></div></div>
+  <div class="pgrid">${list.map(({ a, i }) => `<div class="pcard"><div class="top"><div class="pav">${escapeHtml(initials(a.fullName))}</div><div><div class="pname">${escapeHtml(a.fullName)}</div><span class="badge b-purple">${escapeHtml(ROLES[a.desiredRole]?.label || a.desiredRole || "—")}</span></div></div>
+  <div>${stars(Number(a.rating || 0))}</div>
+  <div class="prow"><b>E-mail</b>${escapeHtml(a.email || "—")}</div><div class="prow"><b>Telefón</b>${escapeHtml(a.phone || "—")}</div>
+  ${a.source ? `<div class="prow"><b>Zdroj</b>${escapeHtml(a.source)}</div>` : ""}${safeUrl(a.cv) ? `<div class="prow"><b>CV</b><a href="${escapeAttr(a.cv)}" target="_blank" rel="noopener">Otvoriť ↗</a></div>` : ""}
+  ${a.note ? `<div class="prow"><b>Poznámka</b>${escapeHtml(a.note)}</div>` : ""}
+  <select onchange="updateApplicantStage(${i},this.value).then(()=>hrCards(document.getElementById('hr-body')))">${HR_STAGES.map(s => `<option ${a.stage === s ? "selected" : ""}>${s}</option>`).join("")}</select>
+  <div class="pact"><button class="btn btn-sm" onclick="hrApplicantModal(${i})">Upraviť</button>${!a.accountCreated && a.stage !== "Zamietnutý" ? `<button class="btn btn-sm btn-primary" onclick="createAccountFromApplicant(${i})">Vytvoriť účet</button>` : ""}<button class="btn btn-sm btn-danger" onclick="deleteItem('hrApplicants',${i},'Zmazaný uchádzač')">Zmazať</button></div></div>`).join("") || `<div class="prow">Žiadni uchádzači.</div>`}</div>`;
+}
+function hrApplicantModal(i) {
+  const a = i >= 0 ? db.hrApplicants[i] : { stage: HR_STAGES[0], desiredRole: "editor", rating: 3 };
+  const roles = Object.entries(ROLES).filter(([k]) => k !== "admin").map(([k, v]) => [k, v.label]);
+  openModal(i >= 0 ? "Upraviť uchádzača" : "Nový uchádzač", [{ k: "fullName", label: "Meno a priezvisko", value: a.fullName, required: 1 }, { k: "email", label: "E-mail", value: a.email }, { k: "phone", label: "Telefón", value: a.phone }, { k: "desiredRole", label: "Pozícia", type: "select", options: roles, value: a.desiredRole }, { k: "rating", label: "Hodnotenie (1–5)", type: "select", options: ["1", "2", "3", "4", "5"], value: a.rating || 3 }, { k: "source", label: "Zdroj (Instagram, odporúčanie…)", value: a.source }, { k: "cv", label: "Odkaz na CV / portfólio", value: a.cv }, { k: "stage", label: "Stav", type: "select", options: HR_STAGES, value: a.stage }, { k: "note", label: "Poznámka", type: "textarea", value: a.note }], async o => {
+    o.rating = Number(o.rating);
+    if (i >= 0) Object.assign(a, o); else db.hrApplicants.unshift({ id: "hr_" + Date.now(), accountCreated: false, ...o });
+    await saveToFirebase("HR uchádzač: " + o.fullName); renderPage();
+  });
+}
+function hrTeam(b) {
+  const us = Object.values(db.users || {});
+  b.innerHTML = `<div class="pgrid">${us.map(u => { let st = ""; try { st = stateLabel(presenceOf(u.username).state); } catch (e) { } return `<div class="pcard"><div class="top"><div class="pav">${escapeHtml(initials(u.displayName || u.username))}</div><div><div class="pname">${escapeHtml(u.displayName || u.username)}</div><span class="badge ${ROLES[u.role]?.badge || "b-gray"}">${escapeHtml(ROLES[u.role]?.label || u.role)}</span> ${u.active === false ? `<span class="badge b-red">Neaktívny</span>` : `<span class="badge b-green">${st || "Aktívny"}</span>`}</div></div>
+  ${u.position ? `<div class="prow"><b>Pozícia</b>${escapeHtml(u.position)}</div>` : ""}<div class="prow"><b>E-mail</b>${escapeHtml(u.email || "—")}</div><div class="prow"><b>Telefón</b>${escapeHtml(u.phone || "—")}</div>
+  ${u.startDate ? `<div class="prow"><b>V tíme od</b>${escapeHtml(u.startDate)}</div>` : ""}${u.bio ? `<div class="prow">${escapeHtml(u.bio)}</div>` : ""}${u.hrNote ? `<div class="prow"><b>HR poznámka</b>${escapeHtml(u.hrNote)}</div>` : ""}
+  <div class="pact"><button class="btn btn-sm" onclick="editTeamMember('${escapeAttr(u.username)}')">Upraviť kartu</button></div></div>`; }).join("")}</div>`;
+}
+function editTeamMember(un) {
+  const u = db.users[un]; if (!u) return;
+  openModal("Karta člena tímu", [{ k: "displayName", label: "Meno", value: u.displayName, required: 1 }, { k: "position", label: "Pozícia / titul", value: u.position }, { k: "email", label: "E-mail", value: u.email }, { k: "phone", label: "Telefón", value: u.phone }, { k: "startDate", label: "V tíme od", type: "date", value: u.startDate }, { k: "bio", label: "O človeku", type: "textarea", value: u.bio }, { k: "hrNote", label: "Interná HR poznámka", type: "textarea", value: u.hrNote }], async o => { Object.assign(u, o); await saveToFirebase("HR upravil kartu: " + u.displayName); renderPage(); });
+}
+
+/* ---- VÝKAZY & TABUĽKY ---- */
+const REP_TPL = { "Prázdna": ["Stĺpec 1", "Stĺpec 2", "Stĺpec 3"], "Odpracované hodiny": ["Dátum", "Meno", "Hodiny", "Poznámka"], "Výdavky": ["Dátum", "Položka", "Suma €", "Poznámka"], "Výkaz článkov": ["Dátum", "Autor", "Názov", "Rubrika"], "Mesačný výkaz": ["Dátum", "Činnosť", "Počet", "Poznámka"] };
+const repVisible = r => isRole("admin") || r.owner === meU() || r.shared === "team";
+function renderReports(el) {
+  const list = (db.reports || []).filter(repVisible);
+  el.innerHTML = `<div class="card"><div class="card-header"><span class="card-title">Výkazy & tabuľky</span><button class="btn btn-primary" onclick="newReport()">+ Nová tabuľka</button></div><p style="color:var(--text-muted)">Vlastné tabuľky pre výkazy, hodiny, výdavky alebo čokoľvek iné. Bunky sa upravujú priamo, súčty číselných stĺpcov sa počítajú automaticky, export do CSV (Excel).</p></div>
+  ${list.map(r => { const rows = (r.rows || []).map(x => x || []); const cols = r.columns || []; return `<div class="card"><div class="card-header"><span class="card-title">${escapeHtml(r.name)} <span class="badge ${r.shared === "team" ? "b-green" : "b-gray"}">${r.shared === "team" ? "Celý tím" : "Súkromná"}</span> <span class="prow">${escapeHtml(r.ownerName || r.owner)}</span></span>
+  <div class="pact"><button class="btn btn-sm" onclick="repAddRow('${r.id}')">+ Riadok</button><button class="btn btn-sm" onclick="repAddCol('${r.id}')">+ Stĺpec</button><button class="btn btn-sm" onclick="repCsv('${r.id}')">Export CSV</button><button class="btn btn-sm" onclick="repEdit('${r.id}')">Upraviť</button><button class="btn btn-sm btn-danger" onclick="repDel('${r.id}')">Zmazať</button></div></div>
+  <div class="table-wrap"><table><thead><tr>${cols.map(c => `<th>${escapeHtml(c)}</th>`).join("")}<th></th></tr></thead><tbody>
+  ${rows.map((row, ri) => `<tr>${cols.map((c, ci) => `<td class="repcell"><input value="${escapeAttr(row[ci] ?? "")}" onchange="repCell('${r.id}',${ri},${ci},this.value)" /></td>`).join("")}<td><button class="btn btn-sm btn-danger" onclick="repDelRow('${r.id}',${ri})">✕</button></td></tr>`).join("") || `<tr><td colspan="${cols.length + 1}">Zatiaľ žiadne riadky.</td></tr>`}
+  <tr>${cols.map((c, ci) => { const v = rows.map(x => x[ci]).filter(x => x !== "" && x != null); const ok = v.length && v.every(x => !isNaN(num(x))); return `<th>${ok ? "Σ " + v.reduce((s, x) => s + num(x), 0).toLocaleString("sk-SK", { maximumFractionDigits: 2 }) : ""}</th>`; }).join("")}<th></th></tr></tbody></table></div></div>`; }).join("") || `<div class="card">Zatiaľ nemáš žiadnu tabuľku.</div>`}`;
+}
+function newReport() {
+  openModal("Nová tabuľka", [{ k: "name", label: "Názov", required: 1 }, { k: "tpl", label: "Šablóna", type: "select", options: Object.keys(REP_TPL) }, { k: "cols", label: "Vlastné stĺpce (oddelené čiarkou, voliteľné)" }, { k: "shared", label: "Viditeľnosť", type: "select", options: [["me", "Iba ja (a admin)"], ["team", "Celý tím"]] }], async o => {
+    const cols = o.cols.trim() ? o.cols.split(",").map(s => s.trim()).filter(Boolean) : REP_TPL[o.tpl];
+    db.reports.unshift({ id: "rp_" + Date.now(), name: o.name.trim(), columns: cols, rows: [], shared: o.shared, owner: meU(), ownerName: meN() });
+    await saveToFirebase("Nová tabuľka: " + o.name); renderPage();
+  });
+}
+const repGet = id => db.reports.find(r => r.id === id);
+async function repSave() { await saveToFirebase(null); renderPage(); }
+function repAddRow(id) { const r = repGet(id); r.rows = (r.rows || []).map(x => x || []); r.rows.push(r.columns.map((c, i) => i === 0 && /dátum/i.test(c) ? todayS() : "")); repSave(); }
+function repAddCol(id) { const r = repGet(id); const n = prompt("Názov stĺpca:"); if (!n) return; r.columns.push(n); (r.rows || []).forEach(x => x && x.push("")); repSave(); }
+function repCell(id, ri, ci, v) { const r = repGet(id); r.rows[ri] = r.rows[ri] || []; r.rows[ri][ci] = v; repSave(); }
+function repDelRow(id, ri) { const r = repGet(id); r.rows.splice(ri, 1); repSave(); }
+function repDel(id) { if (!confirm("Zmazať celú tabuľku?")) return; db.reports = db.reports.filter(r => r.id !== id); saveToFirebase("Zmazaná tabuľka").then(renderPage); }
+function repEdit(id) {
+  const r = repGet(id);
+  openModal("Upraviť tabuľku", [{ k: "name", label: "Názov", value: r.name, required: 1 }, { k: "cols", label: "Stĺpce (čiarkou) – pozor, počet stĺpcov musí ostať rovnaký", value: r.columns.join(", ") }, { k: "shared", label: "Viditeľnosť", type: "select", options: [["me", "Iba ja (a admin)"], ["team", "Celý tím"]], value: r.shared }], async o => { const c = o.cols.split(",").map(s => s.trim()); if (c.length === r.columns.length) r.columns = c; r.name = o.name; r.shared = o.shared; await saveToFirebase("Upravená tabuľka: " + o.name); renderPage(); });
+}
+function repCsv(id) {
+  const r = repGet(id), q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const csv = "\ufeff" + [r.columns, ...(r.rows || []).map(x => r.columns.map((c, i) => (x || [])[i] ?? ""))].map(l => l.map(q).join(";")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = (r.name || "tabulka") + ".csv"; a.click();
+}
+
+/* ---- SYSTÉMOVÉ LOGY (admin) – úprava aj mazanie ---- */
+let LOG_Q = "";
+function renderAuditLog(el) {
+  const rows = (db.auditLog || []).map((l, i) => ({ l, i })).filter(x => !LOG_Q || JSON.stringify(x.l).toLowerCase().includes(LOG_Q.toLowerCase()));
+  el.innerHTML = `<div class="card"><div class="card-header"><span class="card-title">Systémové logy (${db.auditLog.length})</span><div class="pact"><input style="width:240px" placeholder="Filtrovať…" value="${escapeAttr(LOG_Q)}" onchange="LOG_Q=this.value;renderPage()" /><button class="btn btn-primary btn-sm" onclick="logModal(-1)">+ Záznam</button></div></div>
+  <div class="table-wrap"><table><thead><tr><th>Čas</th><th>Používateľ</th><th>Akcia</th><th></th></tr></thead><tbody>${rows.map(({ l, i }) => `<tr><td>${escapeHtml(l.time)}</td><td><span class="badge b-gray">${escapeHtml(l.user)}</span></td><td>${escapeHtml(l.action)}</td><td><div class="pact"><button class="btn btn-sm" onclick="logModal(${i})">Upraviť</button><button class="btn btn-sm btn-danger" onclick="logDel(${i})">Zmazať</button></div></td></tr>`).join("") || `<tr><td colspan="4">Nič.</td></tr>`}</tbody></table></div></div>`;
+}
+function logModal(i) {
+  const l = i >= 0 ? db.auditLog[i] : { time: new Date().toISOString().slice(0, 16).replace("T", " "), user: meU(), action: "" };
+  openModal(i >= 0 ? "Upraviť log" : "Nový záznam", [{ k: "time", label: "Čas", value: l.time }, { k: "user", label: "Používateľ", value: l.user }, { k: "action", label: "Akcia", type: "textarea", value: l.action }], async o => { if (i >= 0) Object.assign(l, o); else db.auditLog.unshift(o); await saveToFirebase(null); renderPage(); });
+}
+async function logDel(i) { if (!confirm("Zmazať záznam?")) return; db.auditLog.splice(i, 1); await saveToFirebase(null); renderPage(); }
+
+
+
+const NAV_ICONS={dashboard:"🏠",team_chat:"💬",workflow:"🗂️",editorial_schedule:"🗓️",editor_stats:"✏️",reports:"📊",pr_hub:"🤝",hr_hub:"👥",social_hub:"📣",reels_hub:"🎬",news_feed:"📰",personal_cal:"📅",profile:"👤",admin_center:"⚙️",audit_log:"🧾"};
+const _bsn=buildSidebarNav;
+buildSidebarNav=function(){_bsn();document.querySelectorAll("#sidebar-nav .nav-item").forEach(n=>{const m=(n.getAttribute("onclick")||"").match(/navigate\('(\w+)'\)/);if(m&&!n.querySelector(".ni"))n.insertAdjacentHTML("afterbegin",`<span class="ni">${NAV_ICONS[m[1]]||"•"}</span>`);});};
+
+
+function showWfArchive(){
+  closeModal();const d=document.createElement("div");d.id="modal";d.className="modal-bg";
+  d.innerHTML=`<div class="modal" style="width:900px"><h3>Archív tém zo starého workflow</h3><p class="prow" style="margin-bottom:12px">Pôvodné dáta ostali zachované. Stav sa dá upraviť priamo.</p><div class="table-wrap"><table><thead><tr><th>Téma</th><th>Redaktor</th><th>Deadline</th><th>Stav</th><th></th></tr></thead><tbody>${db.workflowItems.map((w,i)=>`<tr><td>${escapeHtml(w.title)}</td><td>${escapeHtml(w.assignee)}</td><td>${escapeHtml(w.deadline)}</td><td><select class="st-sel" onchange="setItemStatus('workflowItems',${i},this.value)">${["Námet","Pridelené redaktorovi","V procese","Čaká na editora","Upravené","Publikované na WP"].map(o=>`<option ${o===w.status?"selected":""}>${o}</option>`).join("")}</select></td><td><button class="btn btn-sm" onclick="closeModal();editWorkflowItem(${i})">Upraviť</button> <button class="btn btn-sm btn-danger" onclick="closeModal();deleteItem('workflowItems',${i},'Zmazaná stará téma')">Zmazať</button></td></tr>`).join("")}</tbody></table></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Zavrieť</button></div></div>`;
+  document.body.appendChild(d);d.addEventListener("mousedown",e=>{if(e.target===d)closeModal();});
+}
+const STATUS_MAP={editPrDeal:["prDeals",["V jednaní","Aktívna","Splnená","Zrušená"]],editHrCampaign:["hrCampaigns",["Plánovaná","Prebieha","Pozastavená","Ukončená"]]};
+function upgradeStatuses(){
+  document.querySelectorAll("#main-content tbody tr").forEach(tr=>{
+    const b=tr.querySelector('button[onclick^="edit"]');if(!b)return;
+    const m=(b.getAttribute("onclick")||"").match(/^(\w+)\((\d+)\)/);if(!m||!STATUS_MAP[m[1]])return;
+    const [col,opts]=STATUS_MAP[m[1]],it=(db[col]||[])[+m[2]];if(!it)return;
+    const sp=[...tr.querySelectorAll("td span.badge")].find(x=>x.textContent.trim()===String(it.status||"").trim());if(!sp)return;
+    const all=opts.includes(it.status)?opts:[it.status,...opts];
+    sp.outerHTML=`<select class="st-sel" onchange="setItemStatus('${col}',${m[2]},this.value)">${all.map(o=>`<option ${o===it.status?"selected":""}>${escapeHtml(o)}</option>`).join("")}</select>`;
+  });
+}
+async function setItemStatus(col,i,v){db[col][i].status=v;await saveToFirebase(`Zmena stavu (${col}) na ${v}`);showToast("Stav zmenený.");}
+const _rp2=renderPage;renderPage=function(){_rp2();try{upgradeStatuses();}catch(e){}};
+
+
+/* ---- ZVUKOVÉ A SYSTÉMOVÉ NOTIFIKÁCIE ---- */
+let _ac=null;
+const soundOn=()=>localStorage.getItem("workinak_sound")!=="off";
+function unlockAudio(){try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();if(_ac.state==="suspended")_ac.resume();if("Notification"in window&&Notification.permission==="default")Notification.requestPermission();}catch(e){}}
+["pointerdown","keydown"].forEach(ev=>window.addEventListener(ev,unlockAudio,{passive:true}));
+function chime(kind){
+  if(!soundOn()||!_ac)return;
+  const notes=kind==="article"?[659,880,1175]:[988,1319];
+  notes.forEach((f,i)=>{const o=_ac.createOscillator(),g=_ac.createGain(),t=_ac.currentTime+i*0.14;
+    o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.35,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.7);
+    o.connect(g);g.connect(_ac.destination);o.start(t);o.stop(t+0.75);});
+}
+function sysNotify(title,body){try{if(document.hidden&&"Notification"in window&&Notification.permission==="granted"&&soundOn())new Notification(title,{body});}catch(e){}}
+function toggleSound(){localStorage.setItem("workinak_sound",soundOn()?"off":"on");const b=document.getElementById("tt-sound");if(b)b.textContent=soundOn()?"🔔 Zvuk zap.":"🔕 Zvuk vyp.";if(soundOn()){unlockAudio();setTimeout(()=>chime("chat"),100);}}
+const _showToast=showToast;
+showToast=function(msg){_showToast(msg);if(/^Nová správa/.test(String(msg))){chime("chat");sysNotify("WorkINAK – nová správa",String(msg).replace(/^Nová správa – /,""));}};
+let _artTimer=null;
+async function checkNewArticle(){
+  if(!currentUser)return;
+  try{
+    const r=await fetch("https://dnesinak.sk/wp-json/wp/v2/posts?per_page=1&orderby=date&order=desc&_fields=id,link,title",{cache:"no-store"});
+    if(!r.ok)return;const p=(await r.json())[0];if(!p)return;
+    const last=localStorage.getItem("workinak_last_article");
+    localStorage.setItem("workinak_last_article",String(p.id));
+    if(last&&String(p.id)!==last&&Number(p.id)>Number(last)){
+      const t=decodeHtmlEntities((p.title?.rendered||"").replace(/<[^>]*>/g,""));
+      chime("article");sysNotify("Nový článok na DnesInak",t);_showToast("📰 Nový článok: "+t);
+      if(typeof FEED!=="undefined"){FEED.loadedAt=0;if(currentPage==="news_feed")loadNewsFeed(true);}
+    }
+  }catch(e){}
+}
+const _enter3=enterApp;
+enterApp=function(){_enter3();const box=document.querySelector(".topbar > div:last-child");
+  if(box&&!document.getElementById("tt-sound"))box.insertAdjacentHTML("afterbegin",`<button id="tt-sound" class="btn btn-sm" onclick="toggleSound()">${soundOn()?"🔔 Zvuk zap.":"🔕 Zvuk vyp."}</button>`);
+  checkNewArticle();if(!_artTimer)_artTimer=setInterval(checkNewArticle,120000);};
 
 /* INICIALIZÁCIA */
 (async function init() {
